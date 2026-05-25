@@ -36,7 +36,8 @@ app.delete("/delete-task/:id", (request, response) => {
        console.log(error)
        return
     }
-    response.jason({
+
+    response.json({
         message: "Tarefa apagada com sucesso!"
     })
    })
