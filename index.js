@@ -1,4 +1,4 @@
-import express from "express";
+import express, { response } from "express";
 import mysql2 from "mysql2"
 
 const app = express()
@@ -24,6 +24,22 @@ app.post("/create-task", (request, response) => {
             message: "Tarefa criada com sucesso!"
         })
     })
+})
+
+app.delete("/delete-task/:id", (request, response) => {
+   const { id } = request.params
+
+   const deleteCommand = "DELETE FROM ToDo_Beatriz WHERE id=?"
+
+   sql.query(deleteCommand, [id], (error) => {
+    if (error) {
+       console.log(error)
+       return
+    }
+    response.jason({
+        message: "Tarefa apagada com sucesso!"
+    })
+   })
 })
 
 app.listen(3069, () =>{
